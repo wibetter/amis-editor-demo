@@ -21,6 +21,38 @@ html {
   height: 100%;
 }
 
+.demo-preview-header-actions {
+  margin-right: var(--button-size-sm-height);
+}
+
+.demo-preview-fullscreen-button {
+  position: absolute;
+  top: 50%;
+  right: var(--gap-sm);
+  transform: translateY(-50%);
+}
+
+.demo-preview--fullscreen.cxd-Layout {
+  padding-top: 0;
+  --affix-offset-top: 0px;
+
+  > .cxd-Layout-header {
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  > .cxd-Layout-header > .cxd-Layout-brandBar,
+  > .cxd-Layout-header > .cxd-Layout-headerBar,
+  > .cxd-Layout-main > .cxd-Layout-aside {
+    display: none;
+  }
+
+  .demo-preview-fullscreen-button {
+    pointer-events: auto;
+  }
+}
+
 .navbtn {
   float: right;
   margin: 3px;

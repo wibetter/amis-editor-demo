@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {observer, inject} from 'mobx-react';
 import {IMainStore} from '../store';
-import {Button, AsideNav, Layout, confirm} from 'amis';
+import {Button, AsideNav, Layout, confirm, toast} from 'amis';
 import {RouteComponentProps, matchPath, Switch, Route} from 'react-router';
 import {Link} from 'react-router-dom';
 import NotFound from './NotFound';
@@ -24,7 +24,92 @@ export default inject('store')(
     location,
     history
   }: {store: IMainStore} & RouteComponentProps) {
+    const [previewMode, setPreviewMode] = useState<
+      'normal' | 'viewport' | 'fullscreen'
+    >('normal');
+    const fullscreenRequest = useRef<Promise<void> | null>(null);
+    const isGlobalPreview = previewMode !== 'normal';
+
+    useEffect(() => {
+      const root = document.documentElement;
+      function syncFullscreen() {
+        if (!fullscreenRequest.current) {
+          return;
+        }
+
+        if (document.fullscreenElement === root) {
+          setPreviewMode('fullscreen');
+        } else if (!document.fullscreenElement) {
+          fullscreenRequest.current = null;
+          setPreviewMode('normal');
+        }
+      }
+
+      document.addEventListener('fullscreenchange', syncFullscreen);
+      return () => {
+        document.removeEventListener('fullscreenchange', syncFullscreen);
+        const request = fullscreenRequest.current;
+        fullscreenRequest.current = null;
+        request
+          ?.then(() =>
+            document.fullscreenElement === root
+              ? document.exitFullscreen()
+              : undefined
+          )
+          .catch(() => {});
+      };
+    }, []);
+
+    useEffect(() => {
+      if (previewMode !== 'viewport') {
+        return;
+      }
+
+      function handleEscape(event: KeyboardEvent) {
+        if (event.key === 'Escape' && !event.defaultPrevented) {
+          setPreviewMode('normal');
+        }
+      }
+
+      document.addEventListener('keydown', handleEscape);
+      return () => document.removeEventListener('keydown', handleEscape);
+    }, [previewMode]);
+
+    function toggleGlobalPreview() {
+      if (previewMode === 'fullscreen') {
+        document.exitFullscreen().catch(() => {
+          toast.error('无法退出全屏，请按 Esc 键');
+        });
+        return;
+      }
+
+      if (previewMode === 'viewport') {
+        setPreviewMode('normal');
+        return;
+      }
+
+      if (fullscreenRequest.current) {
+        return;
+      }
+
+      if (!document.fullscreenEnabled || document.fullscreenElement) {
+        setPreviewMode('viewport');
+        return;
+      }
+
+      // 对根元素开启全屏，保留挂载在 body 下的 AMIS 弹层。
+      const request = document.documentElement.requestFullscreen();
+      fullscreenRequest.current = request;
+      request.catch(() => {
+        if (fullscreenRequest.current === request) {
+          fullscreenRequest.current = null;
+          setPreviewMode('viewport');
+        }
+      });
+    }
+
     function renderHeader() {
+      const previewLabel = isGlobalPreview ? '退出全局预览' : '全局预览';
       return (
         <>
           <div className={`cxd-Layout-brandBar`}>
@@ -34,7 +119,7 @@ export default inject('store')(
             </div>
           </div>
           <div className={`cxd-Layout-headerBar`}>
-            <div className="hidden-xs p-t-sm ml-auto px-2">
+            <div className="demo-preview-header-actions hidden-xs p-t-sm ml-auto px-2">
               <Button size="sm" className="m-r-xs" level="success" disabled>
                 全部导出
               </Button>
@@ -47,6 +132,18 @@ export default inject('store')(
               </Button>
             </div>
           </div>
+          <button
+            type="button"
+            className="demo-preview-fullscreen-button cxd-Button cxd-Button--default cxd-Button--size-sm cxd-Button--iconOnly"
+            title={previewLabel}
+            aria-label={previewLabel}
+            onClick={toggleGlobalPreview}
+          >
+            <i
+              className={isGlobalPreview ? 'fa fa-compress' : 'fa fa-expand'}
+              aria-hidden="true"
+            />
+          </button>
         </>
       );
     }
@@ -195,10 +292,11 @@ export default inject('store')(
 
     return (
       <Layout
+        className={isGlobalPreview ? 'demo-preview--fullscreen' : undefined}
         aside={renderAside()}
         header={renderHeader()}
         folded={store.asideFolded}
-        offScreen={store.offScreen}
+        offScreen={!isGlobalPreview && store.offScreen}
       >
         <Switch>
           {store.pages.map((item: any) => (
