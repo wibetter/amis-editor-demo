@@ -126,7 +126,7 @@
                   "height": "500px",
                   "dataApi": {
                     "method": "get",
-                    "url": "/mock/42601/amis-chart/shop/chart3",
+                    "url": "https://free.mockerapi.com/mock/c56bb8d3-8604-4d6d-aae3-6a2cd33ad3d0",
                     "dataType": "json",
                     "requestAdaptor": "",
                     "adaptor": ""
@@ -366,7 +366,7 @@
                   "messages": {},
                   "api": {
                     "method": "get",
-                    "url": "/mock/42601/amis-chart/shop/chart1"
+                    "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                   },
                   "style": {
                     "width": "80%"
@@ -379,7 +379,7 @@
                   "tooltipContent": "b,c",
                   "labelContent": "b",
                   "labelShow": false,
-                  "mapURL": "/api/geojson/china",
+                  "mapURL": "https://free.mockerapi.com/mock/9148d470-0ca1-449e-a453-e44b40b614dc",
                   "mapName": "china",
                   "mapChartType": "china",
                   "dataSourceType": "api",
@@ -419,7 +419,7 @@
                   "visualMapShow": true,
                   "dataApi": {
                     "method": "get",
-                    "url": "/mock/42601/amis-chart/shop/chart2"
+                    "url": "https://free.mockerapi.com/mock/89bca4a8-5a7f-4067-b51d-6f2870a42cde"
                   },
                   "titleText": "各区域销售数据",
                   "titleTextStyle": {
@@ -749,7 +749,7 @@
                               "messages": {},
                               "api": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1"
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                               },
                               "dsType": "api",
                               "id": "u:c1e07a87f741"
@@ -922,7 +922,7 @@
                               },
                               "dataApi": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart6"
+                                "url": "https://free.mockerapi.com/mock/f4055167-262b-43cf-af23-bdffe2cf39e6"
                               },
                               "stackedLineChart": true,
                               "legendShow": false,
@@ -1102,7 +1102,7 @@
                           "messages": {},
                           "api": {
                             "method": "get",
-                            "url": "/mock/42601/amis-chart/shop/chart1"
+                            "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                           },
                           "dsType": "api",
                           "id": "u:f1a4ed61bcd2"
@@ -1266,7 +1266,7 @@
                               "progressColor": "var(--colors-brand-6)",
                               "dataApi": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1"
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                               },
                               "dataDetailStyle": {
                                 "color": "var(--colors-brand-6)",
@@ -1411,7 +1411,7 @@
                               "messages": {},
                               "api": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1"
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                               },
                               "dsType": "api",
                               "id": "u:9087ca19aee9"
@@ -1603,7 +1603,7 @@
                               },
                               "dataApi": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart7"
+                                "url": "https://free.mockerapi.com/mock/34bb56c5-561b-401e-88fe-0e3c9bacdc92"
                               },
                               "chartTitle": "双向对比柱图",
                               "columnChartType": "twoWayComparison",
@@ -1782,7 +1782,7 @@
                               "messages": {},
                               "api": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1"
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                               },
                               "dsType": "api",
                               "id": "u:cd6060bbe94c"
@@ -1947,7 +1947,7 @@
                               "radius": "40",
                               "dataApi": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1"
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728"
                               },
                               "chartTitle": "环形图",
                               "tooltipContent": "b,c,d",
@@ -2102,7 +2102,7 @@
                               "messages": {},
                               "api": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1",
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728",
                                 "limit": "multiple",
                                 "orders": [
                                   {
@@ -2276,7 +2276,7 @@
                               },
                               "dataApi": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart8"
+                                "url": "https://free.mockerapi.com/mock/563ebc42-4519-42a4-a789-1daf2aa72a70"
                               },
                               "chartTitle": "双向对比柱图",
                               "columnChartType": "default",
@@ -2479,7 +2479,7 @@
                               "messages": {},
                               "api": {
                                 "method": "get",
-                                "url": "/mock/42601/amis-chart/shop/chart1",
+                                "url": "https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728",
                                 "limit": "multiple",
                                 "orders": [
                                   {
@@ -2635,7 +2635,7 @@
                   "height": "100%",
                   "dataApi": {
                     "method": "get",
-                    "url": "/mock/42601/amis-chart/chart/wordcloud"
+                    "url": "https://free.mockerapi.com/mock/d849cec8-a9e8-4367-ac8c-ac23e8217396"
                   },
                   "gridBottom": "",
                   "gridTop": "",
@@ -2738,7 +2738,7 @@
                   },
                   "dataApi": {
                     "method": "get",
-                    "url": "/mock/42601/amis-chart/shop/chart7"
+                    "url": "https://free.mockerapi.com/mock/34bb56c5-561b-401e-88fe-0e3c9bacdc92"
                   },
                   "height": "260px",
                   "columnBarWidth": 25,
@@ -2813,7 +2813,7 @@
                   ],
                   "dataApi": {
                     "method": "get",
-                    "url": "/mock/42601/amis-chart/shop/chart7"
+                    "url": "https://free.mockerapi.com/mock/34bb56c5-561b-401e-88fe-0e3c9bacdc92"
                   },
                   "labelTextStyle": {
                     "color": "var(--colors-brand-10)"

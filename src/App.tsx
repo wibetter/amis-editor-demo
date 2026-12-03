@@ -13,7 +13,10 @@ export default function (): JSX.Element {
       fetcher: ({url, method, data, config, headers}: any) => {
         config = config || {};
         config.headers = config.headers || headers || {};
-        config.withCredentials = true;
+        // MockerAPI 的公开接口使用通配符 CORS，跨域请求需关闭凭据。
+        config.withCredentials = !url.startsWith(
+          'https://free.mockerapi.com/mock/'
+        );
 
         if (method !== 'post' && method !== 'put' && method !== 'patch') {
           if (data) {

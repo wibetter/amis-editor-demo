@@ -1,6 +1,7 @@
 import Mock from 'mockjs';
 import chinaMapData from './data/china.json';
 
+// https://free.mockerapi.com/mock/c56bb8d3-8604-4d6d-aae3-6a2cd33ad3d0
 Mock.mock('/mock/42601/amis-chart/shop/chart3', {
   status: 0,
   data: [
@@ -51,6 +52,7 @@ Mock.mock('/mock/42601/amis-chart/shop/chart3', {
   ]
 });
 
+// https://free.mockerapi.com/mock/89bca4a8-5a7f-4067-b51d-6f2870a42cde
 Mock.mock('/mock/42601/amis-chart/shop/chart2', {
   status: 0,
   data: [
@@ -193,6 +195,7 @@ Mock.mock('/mock/42601/amis-chart/shop/chart2', {
   ]
 });
 
+// https://free.mockerapi.com/mock/7e9f1393-9317-42c7-a2cb-9d805a8d7728
 Mock.mock('/mock/42601/amis-chart/shop/chart1', {
   status: 0,
   data: {
@@ -212,6 +215,7 @@ Mock.mock('/mock/42601/amis-chart/shop/chart1', {
   }
 });
 
+// https://free.mockerapi.com/mock/f4055167-262b-43cf-af23-bdffe2cf39e6
 Mock.mock('/mock/42601/amis-chart/shop/chart6', {
   status: 0,
   data: [
@@ -260,6 +264,7 @@ Mock.mock('/mock/42601/amis-chart/shop/chart6', {
   ]
 });
 
+// https://free.mockerapi.com/mock/34bb56c5-561b-401e-88fe-0e3c9bacdc92
 Mock.mock('/mock/42601/amis-chart/shop/chart7', {
   status: 0,
   data: [
@@ -350,6 +355,7 @@ Mock.mock('/mock/42601/amis-chart/shop/chart7', {
   ]
 });
 
+// https://free.mockerapi.com/mock/563ebc42-4519-42a4-a789-1daf2aa72a70
 Mock.mock('/mock/42601/amis-chart/shop/chart8', {
   status: 0,
   data: [
@@ -384,6 +390,7 @@ Mock.mock('/mock/42601/amis-chart/shop/chart8', {
   ]
 });
 
+// https://free.mockerapi.com/mock/d849cec8-a9e8-4367-ac8c-ac23e8217396
 Mock.mock('/mock/42601/amis-chart/chart/wordcloud', [
   {
     value: 33319,
@@ -523,8 +530,10 @@ Mock.mock('/mock/42601/amis-chart/chart/wordcloud', [
   }
 ]);
 
+// https://free.mockerapi.com/mock/9148d470-0ca1-449e-a453-e44b40b614dc
 Mock.mock('/api/geojson/china', chinaMapData);
 
+// https://free.mockerapi.com/mock/7b6b3bfe-dea5-4b32-acbd-5d8bcc71521a
 Mock.mock('/api/mock/form/initData1', {
   status: 0,
   msg: '',
@@ -535,6 +544,7 @@ Mock.mock('/api/mock/form/initData1', {
   }
 });
 
+// https://free.mockerapi.com/mock/b71665fa-4efc-47be-a113-abb0a02be35b
 Mock.mock('/api/mock/form/initData2', {
   status: 0,
   msg: '',
